@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed de Noticias</title>
+</head>
+<body>
+
+    <header>
+        <h1>Red Social - Inicio</h1>
+        <!-- Aquí podrías poner enlaces a Login/Logout -->
+    </header>
+
+    <hr>
+
+    <main>
+        <h2>Publicaciones Recientes</h2>
+
+        {% if posts %}
+            <ul>
+                {% for post in posts %}
+                    <li>
+                        <article>
+                            <h3>Publicado por: {{ post.author.username }}</h3>
+                            <small>{{ post.created_at|date:"d M Y H:i" }}</small>
+                            
+                            <p>{{ post.content|truncatechars:100 }}</p>
+                            
+                            {% if post.image %}
+                                <p><em>[Esta publicación contiene una imagen]</em></p>
+                            {% endif %}
+
+                            <a href="{% url 'post-detail' post.pk %}">Ver publicación completa y comentarios</a>
+                        </article>
+                        <hr>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <!-- Navegación básica de paginación si hay muchos posts -->
+            {% if is_paginated %}
+                <div>
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                    {% endif %}
+                    
+                    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+        {% else %}
+            <p>No hay publicaciones aún.</p>
+        {% endif %}
+    </main>
+
+</body>
+</html>
